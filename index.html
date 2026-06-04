@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial Google Ads dari Nol sampai Mahir</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212b; --ink:#e8eaed; --muted:#9aa3b2;
+    --brand:#4285F4; --brand2:#34A853; --warn:#FBBC04; --red:#EA4335;
+    --border:#2a2f3a; --code:#11141a; --link:#8ab4f8;
+    --radius:14px; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  /* Layout */
+  .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+  .sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);
+    border-right:1px solid var(--border);padding:22px 16px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .brand .logo{width:34px;height:34px;border-radius:8px;background:
+    conic-gradient(from 0deg,var(--brand),var(--brand2),var(--warn),var(--red),var(--brand));
+    flex:0 0 auto}
+  .brand h1{font-size:16px;margin:0;line-height:1.25}
+  .brand small{color:var(--muted);font-weight:400}
+  .progress{font-size:12px;color:var(--muted);margin:10px 2px 16px}
+  nav a{display:block;color:var(--muted);padding:9px 12px;border-radius:9px;font-size:14px;margin:2px 0;
+    border:1px solid transparent;transition:.15s}
+  nav a .num{display:inline-block;width:26px;color:var(--brand);font-weight:700}
+  nav a:hover{background:var(--panel2);color:var(--ink);text-decoration:none}
+  nav a.active{background:var(--panel2);color:#fff;border-color:var(--border)}
+  .sec-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7384;margin:18px 8px 6px}
+  /* Content */
+  .content{padding:0}
+  .page{display:none;max-width:920px;margin:0 auto;padding:48px 40px 90px;animation:fade .25s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{color:var(--brand);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  h2.title{font-size:34px;line-height:1.2;margin:6px 0 6px}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 24px}
+  h3{font-size:22px;margin:34px 0 10px;padding-top:6px}
+  h4{font-size:17px;margin:22px 0 6px;color:#dfe3ea}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0;padding-left:22px}
+  li{margin:7px 0}
+  code{background:var(--code);border:1px solid var(--border);padding:2px 7px;border-radius:6px;font-size:.9em;
+    font-family:"SF Mono",Consolas,Menlo,monospace}
+  strong{color:#fff}
+  .hero{background:linear-gradient(135deg,rgba(66,133,244,.15),rgba(52,168,83,.10));
+    border:1px solid var(--border);border-radius:var(--radius);padding:30px 28px;margin-bottom:8px}
+  /* cards & callouts */
+  .grid{display:grid;gap:14px}
+  .grid.cols-2{grid-template-columns:1fr 1fr}
+  .grid.cols-3{grid-template-columns:1fr 1fr 1fr}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+  .card h4{margin-top:0}
+  .callout{border-left:4px solid var(--brand);background:var(--panel);border-radius:0 12px 12px 0;
+    padding:14px 18px;margin:18px 0}
+  .callout.tip{border-color:var(--brand2)}
+  .callout.warn{border-color:var(--warn)}
+  .callout.danger{border-color:var(--red)}
+  .callout .h{font-weight:700;display:block;margin-bottom:4px}
+  .callout.tip .h{color:var(--brand2)} .callout.warn .h{color:var(--warn)} .callout.danger .h{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;overflow:hidden;border-radius:10px}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:#fff}
+  tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--border);border-radius:999px;
+    padding:2px 10px;font-size:12px;color:var(--muted);margin:2px 4px 2px 0}
+  .stat{font-size:30px;font-weight:800;color:#fff}
+  .stat-l{color:var(--muted);font-size:13px}
+  sup.cit a{font-size:11px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;
+    padding:1px 6px;color:var(--link);text-decoration:none;margin-left:2px}
+  /* sources */
+  .sources{margin-top:46px;border-top:1px dashed var(--border);padding-top:18px}
+  .sources h4{color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+  .sources ol{font-size:13.5px;color:var(--muted)}
+  .sources li{margin:6px 0;word-break:break-word}
+  .badge{font-size:10px;border:1px solid var(--border);border-radius:5px;padding:1px 5px;margin-left:6px;
+    text-transform:uppercase;letter-spacing:.05em}
+  .badge.primary{color:var(--brand2);border-color:rgba(52,168,83,.4)}
+  .badge.secondary{color:var(--warn);border-color:rgba(251,188,4,.4)}
+  .badge.blog{color:var(--muted)}
+  /* nav buttons */
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+  .pager a{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 18px;
+    color:var(--ink)}
+  .pager a:hover{border-color:var(--brand);text-decoration:none}
+  .pager .dir{color:var(--muted);font-size:12px}
+  .pager .nx{text-align:right}
+  .toc-list{list-style:none;padding:0}
+  .toc-list li{margin:10px 0}
+  .toc-list a{display:flex;gap:14px;align-items:baseline;background:var(--panel);border:1px solid var(--border);
+    border-radius:12px;padding:14px 18px;color:var(--ink)}
+  .toc-list a:hover{border-color:var(--brand);text-decoration:none;transform:translateX(3px);transition:.15s}
+  .toc-list .n{color:var(--brand);font-weight:800;font-size:18px;min-width:30px}
+  .toc-list .d{color:var(--muted);font-size:13.5px;display:block}
+  .menu-btn{display:none}
+  /* responsive */
+  @media(max-width:880px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:fixed;z-index:50;width:280px;left:-300px;transition:.25s;box-shadow:var(--shadow)}
+    .sidebar.open{left:0}
+    .menu-btn{display:flex;position:fixed;top:14px;left:14px;z-index:60;background:var(--brand);color:#fff;
+      border:none;border-radius:10px;width:44px;height:44px;font-size:20px;align-items:center;justify-content:center;cursor:pointer}
+    .page{padding:70px 20px 80px}
+    .grid.cols-2,.grid.cols-3{grid-template-columns:1fr}
+    h2.title{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1>Belajar Google Ads<br><small>Dari Nol sampai Mahir</small></h1>
+    </div>
+    <div class="progress" id="prog">Modul 0 dari 13</div>
+    <div class="sec-label">Mulai</div>
+    <nav id="nav">
+      <a data-go="0"><span class="num">0</span>Pengantar &amp; Daftar Isi</a>
+      <div class="sec-label">Dasar</div>
+      <a data-go="1"><span class="num">1</span>Cara Kerja &amp; Lelang Iklan</a>
+      <a data-go="2"><span class="num">2</span>Jenis-Jenis Kampanye</a>
+      <a data-go="3"><span class="num">3</span>Struktur Akun</a>
+      <div class="sec-label">Eksekusi</div>
+      <a data-go="4"><span class="num">4</span>Riset &amp; Jenis Keyword</a>
+      <a data-go="5"><span class="num">5</span>Menulis Iklan Efektif</a>
+      <a data-go="6"><span class="num">6</span>Strategi Bidding</a>
+      <a data-go="7"><span class="num">7</span>Budget &amp; Metrik Penting</a>
+      <div class="sec-label">Lanjutan</div>
+      <a data-go="8"><span class="num">8</span>Conversion Tracking &amp; GA4</a>
+      <a data-go="9"><span class="num">9</span>Targeting &amp; Audience</a>
+      <a data-go="10"><span class="num">10</span>Optimasi &amp; A/B Testing</a>
+      <div class="sec-label">Naik Kelas</div>
+      <a data-go="11"><span class="num">11</span>Kesalahan Umum Pemula</a>
+      <a data-go="12"><span class="num">12</span>Hemat Budget &amp; Naikkan ROI</a>
+      <a data-go="13"><span class="num">13</span>Roadmap &amp; Sertifikasi</a>
+    </nav>
+  </aside>
+
+  <main class="content" id="content">
+
+  <!-- ============ PAGE 0 ============ -->
+  <section class="page active" id="p0">
+    <div class="hero">
+      <div class="kicker">Kursus Lengkap</div>
+      <h2 class="title">Tutorial Google Ads dari Nol sampai Mahir</h2>
+      <p class="lead">Panduan terstruktur berbahasa Indonesia, disusun dari dokumentasi resmi Google Ads dan praktisi industri terkemuka (WordStream, Search Engine Land, Search Engine Journal, LocaliQ). Setiap halaman dilengkapi sumber yang dapat diverifikasi.</p>
+      <span class="pill">14 Modul</span><span class="pill">Pemula → Mahir</span><span class="pill">Update 2025–2026</span><span class="pill">Bersumber resmi</span>
+    </div>
+
+    <h3>Apa yang akan Anda pelajari</h3>
+    <p>Kursus ini membawa Anda dari benar-benar nol (belum punya akun) sampai mampu membangun, mengukur, dan mengoptimasi kampanye yang menguntungkan. Urutan modul sengaja disusun seperti alur kerja seorang spesialis Google Ads sungguhan: <strong>pahami mekanisme → pilih kampanye → bangun struktur → riset kata kunci → tulis iklan → atur bidding → ukur → optimasi</strong>.</p>
+
+    <div class="callout tip">
+      <span class="h">Cara memakai kursus ini</span>
+      Ikuti modul berurutan dari 1 ke 13. Setiap modul bisa dibaca 10–20 menit. Di akhir tiap halaman ada bagian <strong>"Sumber"</strong> berisi tautan asli — gunakan untuk mendalami. Tombol navigasi di bawah tiap halaman membawa Anda ke modul berikutnya.
+    </div>
+
+    <h3>Daftar Isi</h3>
+    <ul class="toc-list">
+      <li><a data-go="1"><span class="n">1</span><span><strong>Cara Kerja Google Ads &amp; Lelang Iklan</strong><span class="d">Lelang real-time, Ad Rank, Quality Score, model bayar-per-klik.</span></span></a></li>
+      <li><a data-go="2"><span class="n">2</span><span><strong>Jenis-Jenis Kampanye</strong><span class="d">Search, Display, Video/YouTube, Shopping, Performance Max, Demand Gen, App.</span></span></a></li>
+      <li><a data-go="3"><span class="n">3</span><span><strong>Struktur Akun</strong><span class="d">Account → Campaign → Ad Group → Keyword/Ad dan cara menatanya rapi.</span></span></a></li>
+      <li><a data-go="4"><span class="n">4</span><span><strong>Riset &amp; Jenis Keyword</strong><span class="d">Broad, phrase, exact, negative + Keyword Planner &amp; search intent.</span></span></a></li>
+      <li><a data-go="5"><span class="n">5</span><span><strong>Menulis Iklan Efektif</strong><span class="d">Responsive Search Ads, headline, deskripsi, assets/extensions, Ad Strength.</span></span></a></li>
+      <li><a data-go="6"><span class="n">6</span><span><strong>Strategi Bidding</strong><span class="d">Manual CPC, Maximize Clicks/Conversions, Target CPA, Target ROAS.</span></span></a></li>
+      <li><a data-go="7"><span class="n">7</span><span><strong>Budget &amp; Metrik Penting</strong><span class="d">CTR, CPC, CPA, ROAS, conversion rate, impression share + benchmark.</span></span></a></li>
+      <li><a data-go="8"><span class="n">8</span><span><strong>Conversion Tracking &amp; GA4</strong><span class="d">Google Tag, event, enhanced conversions, consent mode.</span></span></a></li>
+      <li><a data-go="9"><span class="n">9</span><span><strong>Targeting &amp; Audience</strong><span class="d">Demografi, in-market, affinity, remarketing, customer match.</span></span></a></li>
+      <li><a data-go="10"><span class="n">10</span><span><strong>Optimasi &amp; A/B Testing</strong><span class="d">Search terms, negative keyword, eksperimen, rutinitas mingguan.</span></span></a></li>
+      <li><a data-go="11"><span class="n">11</span><span><strong>Kesalahan Umum Pemula</strong><span class="d">15 jebakan yang menguras budget &amp; cara menghindarinya.</span></span></a></li>
+      <li><a data-go="12"><span class="n">12</span><span><strong>Hemat Budget &amp; Naikkan ROI</strong><span class="d">Taktik praktis menurunkan CPC dan menaikkan keuntungan.</span></span></a></li>
+      <li><a data-go="13"><span class="n">13</span><span><strong>Roadmap Belajar &amp; Sertifikasi</strong><span class="d">Rencana 30 hari + sertifikasi Google Skillshop gratis.</span></span></a></li>
+    </ul>
+
+    <div class="callout">
+      <span class="h">Catatan keandalan</span>
+      Fakta mekanis inti (lelang, Ad Rank, Quality Score, struktur akun, definisi kampanye, bidding) dikutip dari <strong>dokumentasi resmi Google Ads Help</strong>. Angka benchmark berasal dari WordStream/LocaliQ (berbasis pasar AS/USD) — jadikan acuan relatif, bukan target mutlak untuk pasar Indonesia. Google Ads berubah cepat; selalu cek tautan sumber untuk versi terbaru.
+    </div>
+
+    <div class="pager"><span></span>
+      <a class="nx" data-go="1"><span class="dir">Modul berikutnya →</span><br><strong>1. Cara Kerja Google Ads</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Utama Kursus</h4>
+      <ol>
+        <li>Google Ads Help — Pusat Bantuan resmi <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads" target="_blank" rel="noopener">support.google.com/google-ads</a></li>
+        <li>Google Skillshop — Pelatihan &amp; sertifikasi resmi <span class="badge primary">primary</span> · <a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">skillshop.withgoogle.com</a></li>
+        <li>WordStream / LocaliQ — Benchmark industri <span class="badge secondary">secondary</span> · <a href="https://www.wordstream.com/blog/2026-google-ads-benchmarks" target="_blank" rel="noopener">2026 Google Ads Benchmarks</a></li>
+        <li>Search Engine Land &amp; Search Engine Journal — Analisis praktisi <span class="badge secondary">secondary</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 1 ============ -->
+  <section class="page" id="p1">
+    <div class="kicker">Modul 1 · Dasar</div>
+    <h2 class="title">Cara Kerja Google Ads &amp; Lelang Iklan</h2>
+    <p class="lead">Sebelum membuat iklan, Anda wajib paham satu hal: Google Ads bukan "siapa bayar paling mahal, dia menang". Posisi iklan ditentukan oleh <strong>lelang</strong> yang menggabungkan tawaran dan kualitas.</p>
+
+    <h3>1.1 Apa itu Google Ads?</h3>
+    <p>Google Ads adalah platform periklanan berbayar milik Google. Anda membayar untuk menampilkan iklan di hasil pencarian Google, YouTube, Gmail, Maps, dan jutaan situs/aplikasi mitra. Modelnya umumnya <strong>PPC (Pay-Per-Click)</strong> — Anda hanya membayar saat seseorang mengklik (atau pada beberapa format, saat iklan dilihat/menghasilkan aksi).</p>
+
+    <h3>1.2 Lelang iklan: jantung dari semuanya</h3>
+    <p>Setiap kali seseorang mengetik pencarian di Google atau membuka situs yang menampilkan iklan, Google menjalankan <strong>lelang iklan secepat kilat</strong> untuk menentukan iklan mana yang tampil dan di urutan berapa.<sup class="cit"><a href="https://support.google.com/google-ads/answer/6366577" target="_blank" rel="noopener">[1]</a></sup> Lelang ini terjadi <em>real-time</em>, jutaan kali per hari, dan hasilnya bisa berbeda setiap kali tergantung konteks.</p>
+
+    <div class="callout">
+      <span class="h">Analogi sederhana</span>
+      Bayangkan lelang lukisan, tapi panitia tidak hanya melihat siapa menawar tertinggi — mereka juga menilai seberapa <em>relevan</em> dan <em>berkualitas</em> penawaran Anda bagi penonton. Penawar dengan tawaran lebih rendah tapi kualitas tinggi bisa menang melawan penawar mahal yang tidak relevan.
+    </div>
+
+    <h3>1.3 Ad Rank — penentu posisi iklan</h3>
+    <p><strong>Ad Rank</strong> adalah sekumpulan nilai yang dipakai untuk menentukan apakah iklan Anda layak tampil dan, jika layak, di posisi mana pada halaman.<sup class="cit"><a href="https://support.google.com/google-ads/answer/1722122" target="_blank" rel="noopener">[2]</a></sup> Ad Rank dihitung ulang di setiap lelang dari <strong>enam faktor utama</strong>:</p>
+    <table>
+      <tr><th>#</th><th>Faktor</th><th>Penjelasan</th></tr>
+      <tr><td>1</td><td><strong>Bid (tawaran)</strong></td><td>Jumlah maksimum yang bersedia Anda bayar. Ini hanya salah satu faktor — bukan penentu tunggal.</td></tr>
+      <tr><td>2</td><td><strong>Kualitas iklan &amp; landing page</strong></td><td>Seberapa relevan dan berguna iklan serta halaman tujuan Anda (diringkas oleh Quality Score).</td></tr>
+      <tr><td>3</td><td><strong>Ambang batas Ad Rank</strong></td><td>Standar minimum kualitas agar iklan layak tampil di posisi tertentu.</td></tr>
+      <tr><td>4</td><td><strong>Kompetitif lelang</strong></td><td>Seberapa ketat persaingan dari pengiklan lain saat itu.</td></tr>
+      <tr><td>5</td><td><strong>Konteks pencarian</strong></td><td>Lokasi, perangkat, waktu, sifat kueri, dan sinyal lain saat pencarian terjadi.</td></tr>
+      <tr><td>6</td><td><strong>Dampak aset &amp; format</strong></td><td>Perkiraan pengaruh ekstensi/aset iklan (sitelink, call, dll) terhadap performa.</td></tr>
+    </table>
+    <p class="lead" style="font-size:16px">Kesimpulan praktis: <strong>kualitas tinggi memungkinkan Anda menang lelang dengan bid lebih rendah.</strong></p>
+
+    <h3>1.4 Quality Score — alat diagnostik, bukan input lelang</h3>
+    <p><strong>Quality Score</strong> adalah skor diagnostik skala <strong>1–10</strong> yang tersedia di level keyword. Ia dihitung dari kombinasi tiga komponen:<sup class="cit"><a href="https://support.google.com/google-ads/answer/7050591?hl=en" target="_blank" rel="noopener">[3]</a></sup></p>
+    <div class="grid cols-3">
+      <div class="card"><h4>Expected CTR</h4><p>Perkiraan kemungkinan iklan Anda diklik saat tampil untuk keyword tersebut.</p></div>
+      <div class="card"><h4>Ad Relevance</h4><p>Seberapa cocok pesan iklan dengan maksud di balik keyword.</p></div>
+      <div class="card"><h4>Landing Page Experience</h4><p>Seberapa relevan, cepat, dan berguna halaman tujuan setelah diklik.</p></div>
+    </div>
+    <div class="callout warn">
+      <span class="h">Miskonsepsi penting</span>
+      Quality Score <strong>BUKAN</strong> input langsung ke dalam lelang. Google menegaskan ia hanyalah <em>"alat diagnostik"</em> untuk membantu Anda memperbaiki kualitas iklan.<sup class="cit"><a href="https://support.google.com/google-ads/answer/6366577" target="_blank" rel="noopener">[4]</a></sup> Yang masuk ke lelang adalah penilaian kualitas iklan <em>real-time</em>. Quality Score adalah "spedometer", bukan "mesin".
+    </div>
+
+    <h3>1.5 Kualitas tinggi = biaya lebih murah</h3>
+    <p>Ini alasan mengapa kualitas begitu penting bagi dompet Anda. Google menyatakan secara eksplisit: <em>"Iklan berkualitas lebih tinggi sering kali menghasilkan CPC lebih rendah — artinya Anda membayar lebih sedikit per klik."</em><sup class="cit"><a href="https://support.google.com/google-ads/answer/1722122" target="_blank" rel="noopener">[5]</a></sup> Estimasi praktisi menyebut peningkatan Quality Score dari 5 ke 8 dapat menurunkan CPC sekitar 30–40%.</p>
+
+    <div class="callout tip">
+      <span class="h">Yang harus diingat dari modul ini</span>
+      <ol style="margin:6px 0">
+        <li>Posisi iklan = hasil <strong>lelang real-time</strong>, bukan sekadar siapa bayar termahal.</li>
+        <li><strong>Ad Rank</strong> (6 faktor) menentukan kelayakan &amp; posisi.</li>
+        <li><strong>Quality Score</strong> (1–10) adalah cermin kualitas — perbaiki CTR, relevansi, &amp; landing page.</li>
+        <li>Kualitas naik → <strong>CPC turun</strong>. Optimasi kualitas = optimasi biaya.</li>
+      </ol>
+    </div>
+
+    <div class="pager">
+      <a data-go="0"><span class="dir">← Sebelumnya</span><br><strong>0. Pengantar</strong></a>
+      <a class="nx" data-go="2"><span class="dir">Berikutnya →</span><br><strong>2. Jenis Kampanye</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1][4] Google Ads Help — "How the Google Ads auction works / About ad position &amp; Ad Rank" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/6366577" target="_blank" rel="noopener">support.google.com/google-ads/answer/6366577</a></li>
+        <li>[2][5] Google Ads Help — "About Ad Rank" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/1722122" target="_blank" rel="noopener">support.google.com/google-ads/answer/1722122</a></li>
+        <li>[3] Google Ads Help — "About Quality Score" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7050591?hl=en" target="_blank" rel="noopener">support.google.com/google-ads/answer/7050591</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2 ============ -->
+  <section class="page" id="p2">
+    <div class="kicker">Modul 2 · Dasar</div>
+    <h2 class="title">Jenis-Jenis Kampanye Google Ads</h2>
+    <p class="lead">Memilih jenis kampanye yang tepat adalah keputusan strategis pertama Anda. Tiap jenis menjangkau orang di momen dan tempat berbeda di sepanjang funnel.</p>
+
+    <h3>2.1 Peta singkat semua jenis kampanye</h3>
+    <table>
+      <tr><th>Jenis</th><th>Di mana tampil</th><th>Paling cocok untuk</th></tr>
+      <tr><td><strong>Search</strong></td><td>Hasil pencarian Google (iklan teks)</td><td>Menangkap permintaan aktif (orang sedang mencari) — leads &amp; sales.</td></tr>
+      <tr><td><strong>Display</strong></td><td>Jutaan situs, aplikasi, &amp; properti Google (mis. YouTube)</td><td>Awareness, remarketing, jangkauan visual murah.</td></tr>
+      <tr><td><strong>Video</strong></td><td>YouTube (in-stream, Shorts, in-feed)</td><td>Branding, storytelling, awareness &amp; consideration.</td></tr>
+      <tr><td><strong>Shopping</strong></td><td>Tab Shopping &amp; Search (kartu produk + harga)</td><td>E-commerce/retail dengan katalog produk.</td></tr>
+      <tr><td><strong>Performance Max</strong></td><td>SELURUH inventori Google dari 1 kampanye</td><td>Konversi maksimal lintas channel dengan otomasi penuh.</td></tr>
+      <tr><td><strong>Demand Gen</strong></td><td>YouTube, Shorts, Discover, Gmail</td><td>Permintaan baru (visual, mirip social) di mid-funnel.</td></tr>
+      <tr><td><strong>App</strong></td><td>Search, Play, YouTube, Display</td><td>Mendorong install &amp; aksi dalam aplikasi.</td></tr>
+    </table>
+
+    <h3>2.2 Search Campaign — fondasi setiap pengiklan</h3>
+    <p>Kampanye Search menayangkan <strong>iklan teks di hasil pencarian</strong> sehingga Anda menjangkau orang persis saat mereka mencari sesuatu.<sup class="cit"><a href="https://support.google.com/google-ads/answer/2567043?hl=en" target="_blank" rel="noopener">[1]</a></sup> Ini punya <em>intent</em> tertinggi: orang mengetik "jasa servis AC Jakarta" karena memang butuh sekarang. Untuk pemula, Search biasanya jenis kampanye pertama yang dipelajari dan paling mudah diukur ROI-nya.</p>
+
+    <h3>2.3 Display Campaign — jangkauan visual &amp; remarketing</h3>
+    <p>Kampanye Display menampilkan iklan visual (banner/gambar) di <strong>jutaan situs, aplikasi, dan properti milik Google seperti YouTube</strong>.<sup class="cit"><a href="https://support.google.com/google-ads/answer/2567043?hl=en" target="_blank" rel="noopener">[1]</a></sup> Intent-nya lebih rendah (orang tidak sedang mencari Anda), jadi paling efektif untuk <strong>awareness</strong> dan terutama <strong>remarketing</strong> — menampilkan kembali iklan ke pengunjung yang sudah pernah datang.</p>
+
+    <h3>2.4 Video Campaign (YouTube)</h3>
+    <p>Tayang di YouTube dalam format in-stream (sebelum/di tengah video), in-feed, dan Shorts. Cocok untuk membangun merek dan menjelaskan produk yang butuh demonstrasi. Diukur dengan metrik seperti views, view rate, dan (bila tracking aktif) konversi.</p>
+
+    <h3>2.5 Shopping Campaign</h3>
+    <p>Khusus e-commerce. Menampilkan <strong>kartu produk</strong> berisi foto, harga, dan nama toko langsung di hasil pencarian. Bersumber dari data produk (feed) yang Anda kelola di <strong>Google Merchant Center</strong>, bukan dari keyword. Pengguna sudah melihat harga sebelum klik, sehingga trafiknya cenderung berkualitas.</p>
+
+    <h3>2.6 Performance Max (PMax) — otomasi penuh berbasis AI</h3>
+    <p>Performance Max adalah <strong>kampanye berbasis tujuan yang mengakses SELURUH inventori Google Ads dari satu kampanye</strong> — YouTube, Display, Search, Discover, Gmail, dan Maps sekaligus.<sup class="cit"><a href="https://support.google.com/google-ads/answer/10724817" target="_blank" rel="noopener">[2]</a></sup> Anda memberi tujuan (Sales, Leads, atau kunjungan toko), aset (teks, gambar, video), dan <strong>audience signals</strong>; AI Google mengatur sisanya.</p>
+    <div class="callout warn">
+      <span class="h">Audience signals ≠ target</span>
+      Pada PMax, audience signals adalah <em>petunjuk/saran</em> bagi algoritma, <strong>bukan batas target yang kaku</strong>.<sup class="cit"><a href="https://support.google.com/google-ads/answer/14530785" target="_blank" rel="noopener">[3]</a></sup> PMax sering disebut "black box" karena transparansinya rendah. Untuk pemula dengan budget kecil, kuasai Search dulu sebelum melompat ke PMax.
+    </div>
+
+    <h3>2.7 Demand Gen — pengganti Video Action Campaigns</h3>
+    <p>Demand Gen memberi <strong>kontrol kreatif &amp; audience lebih besar dibanding PMax</strong>, mencakup placement YouTube in-stream, Shorts, in-feed, Gmail, dan Discover.<sup class="cit"><a href="https://support.google.com/google-ads/answer/13704860" target="_blank" rel="noopener">[4]</a></sup> Sejak <strong>Juli 2025</strong> Google mulai mengupgrade otomatis Video Action Campaigns lama menjadi Demand Gen.<sup class="cit"><a href="https://support.google.com/google-ads/answer/15110871" target="_blank" rel="noopener">[5]</a></sup> Demand Gen juga satu-satunya tipe yang mendukung <em>lookalike audiences</em>.</p>
+    <div class="callout tip">
+      <span class="h">Untuk e-commerce: PMax + Demand Gen saling melengkapi</span>
+      Praktisi menyarankan memakai keduanya di sepanjang funnel: <strong>Demand Gen</strong> menumbuhkan permintaan di upper-funnel (awareness), <strong>PMax</strong> mengonversi pengguna lower-funnel yang siap membeli.<sup class="cit"><a href="https://searchengineland.com/why-demand-gen-works-best-alongside-performance-max-for-ecommerce-467785" target="_blank" rel="noopener">[6]</a></sup> Hati-hati risiko tumpang-tindih (kanibalisasi) di YouTube/Discover — gunakan audience exclusions; pada budget kecil jalankan sekuensial (PMax dulu, baru Demand Gen).
+    </div>
+
+    <h3>2.8 App Campaign</h3>
+    <p>Dirancang untuk mempromosikan aplikasi mobile. Dengan input minimal (teks, aset, bid, budget), Google otomatis menyebarkan iklan ke Search, Google Play, YouTube, dan Display untuk memaksimalkan install atau aksi dalam aplikasi.</p>
+
+    <div class="callout">
+      <span class="h">Rekomendasi urutan belajar</span>
+      Pemula: mulai dari <strong>Search</strong> (paling terukur) → tambahkan <strong>remarketing Display</strong> → baru eksplor <strong>PMax/Demand Gen/Shopping</strong> setelah punya data konversi yang sehat.
+    </div>
+
+    <div class="pager">
+      <a data-go="1"><span class="dir">← Sebelumnya</span><br><strong>1. Cara Kerja Google Ads</strong></a>
+      <a class="nx" data-go="3"><span class="dir">Berikutnya →</span><br><strong>3. Struktur Akun</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] Google Ads Help — "Choose the right campaign type" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/2567043?hl=en" target="_blank" rel="noopener">support.google.com/google-ads/answer/2567043</a></li>
+        <li>[2] Google Ads Help — "About Performance Max campaigns" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/10724817" target="_blank" rel="noopener">support.google.com/google-ads/answer/10724817</a></li>
+        <li>[3] Google Ads Help — "About audience signals (Performance Max)" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/14530785" target="_blank" rel="noopener">support.google.com/google-ads/answer/14530785</a></li>
+        <li>[4] Google Ads Help — "About Demand Gen campaigns" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/13704860" target="_blank" rel="noopener">support.google.com/google-ads/answer/13704860</a></li>
+        <li>[5] Google Ads Help — "Upgrade Video Action Campaigns to Demand Gen" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/15110871" target="_blank" rel="noopener">support.google.com/google-ads/answer/15110871</a></li>
+        <li>[6] Search Engine Land — "Why Demand Gen works best alongside Performance Max for ecommerce" <span class="badge secondary">secondary</span> · <a href="https://searchengineland.com/why-demand-gen-works-best-alongside-performance-max-for-ecommerce-467785" target="_blank" rel="noopener">searchengineland.com</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 ============ -->
+  <section class="page" id="p3">
+    <div class="kicker">Modul 3 · Dasar</div>
+    <h2 class="title">Struktur Akun Google Ads</h2>
+    <p class="lead">Struktur yang rapi = kampanye yang mudah dikelola, relevansi tinggi, dan biaya lebih efisien. Struktur yang berantakan adalah penyebab #1 budget bocor.</p>
+
+    <h3>3.1 Tiga lapisan resmi</h3>
+    <p>Menurut dokumentasi resmi Google, akun Google Ads terorganisir dalam <strong>tiga lapisan bersarang</strong>:<sup class="cit"><a href="https://support.google.com/google-ads/answer/1704396?hl=en" target="_blank" rel="noopener">[1]</a></sup></p>
+    <div class="grid cols-3">
+      <div class="card"><h4>1. Account</h4><p>Terikat satu email, password, dan informasi penagihan (billing) yang unik. Ini "payung" tertinggi.</p></div>
+      <div class="card"><h4>2. Campaign</h4><p>Punya <strong>budget &amp; setelan sendiri</strong> yang menentukan di mana iklan tampil (jenis kampanye, lokasi, bidding).</p></div>
+      <div class="card"><h4>3. Ad Group</h4><p>Lapisan terendah; memuat <strong>sekumpulan iklan &amp; keyword yang serupa</strong> dengan satu tema.</p></div>
+    </div>
+    <div class="callout">
+      <span class="h">"3 lapisan" vs "5 level"</span>
+      Beberapa blog (mis. WordStream) menyebut "5 level" karena menghitung <em>keyword</em> dan <em>ad</em> sebagai level terpisah di dalam ad group. Ini bukan kontradiksi, hanya cara menghitung berbeda.<sup class="cit"><a href="https://support.google.com/google-ads/answer/1704396?hl=en" target="_blank" rel="noopener">[1]</a></sup> Gunakan terminologi resmi Google (3 lapisan) sebagai acuan.
+    </div>
+
+    <h3>3.2 Visualisasi hierarki</h3>
+    <pre style="background:var(--code);border:1px solid var(--border);border-radius:12px;padding:18px;overflow:auto;font-size:13.5px;line-height:1.6"><code>AKUN  (1 email · 1 billing)
+│
+├── CAMPAIGN: "Search - Servis AC"   (budget Rp150k/hari · target Jakarta)
+│   ├── AD GROUP: "Servis AC"        (tema: perbaikan)
+│   │   ├── Keywords: [servis ac], "perbaikan ac", +pasang +ac
+│   │   └── Ads: RSA #1, RSA #2
+│   └── AD GROUP: "Cuci AC"          (tema: pembersihan)
+│       ├── Keywords: "cuci ac panggilan", [jasa cuci ac]
+│       └── Ads: RSA #1, RSA #2
+│
+└── CAMPAIGN: "Search - Jual AC"     (budget Rp200k/hari)
+    └── AD GROUP: "Beli AC 1 PK" ...</code></pre>
+
+    <h3>3.3 Prinsip menata struktur yang baik</h3>
+    <ul>
+      <li><strong>Satu tema per ad group.</strong> Kumpulkan keyword yang sangat mirip maksudnya. Tujuannya agar iklan benar-benar relevan dengan keyword → Quality Score naik → CPC turun (lihat Modul 1).</li>
+      <li><strong>Pisahkan campaign berdasarkan budget &amp; tujuan.</strong> Karena budget diatur di level campaign, pisahkan produk/layanan yang prioritas anggarannya berbeda.</li>
+      <li><strong>Pisahkan berdasarkan geografi/bahasa</strong> bila penayangan dan biayanya berbeda jauh antar lokasi.</li>
+      <li><strong>Jangan terlalu banyak keyword per ad group.</strong> Idealnya 5–20 keyword bertema sama; lebih dari itu sulit menjaga relevansi iklan.</li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="h">Pola umum yang direkomendasikan</span>
+      Struktur berbasis tema (thematic) memudahkan Anda menulis iklan spesifik dan mengukur performa per kelompok. Mulai sederhana: 1 campaign, 2–3 ad group bertema. Tambah kompleksitas hanya saat data menuntutnya.
+    </div>
+
+    <div class="pager">
+      <a data-go="2"><span class="dir">← Sebelumnya</span><br><strong>2. Jenis Kampanye</strong></a>
+      <a class="nx" data-go="4"><span class="dir">Berikutnya →</span><br><strong>4. Riset Keyword</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] Google Ads Help — "How Google Ads is organized (account structure)" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/1704396?hl=en" target="_blank" rel="noopener">support.google.com/google-ads/answer/1704396</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 4 ============ -->
+  <section class="page" id="p4">
+    <div class="kicker">Modul 4 · Eksekusi</div>
+    <h2 class="title">Riset &amp; Jenis Keyword</h2>
+    <p class="lead">Keyword adalah jembatan antara apa yang dicari orang dan iklan Anda. Memilih keyword (dan <em>negative keyword</em>) yang tepat menentukan apakah budget terbakar atau menghasilkan.</p>
+
+    <h3>4.1 Search intent: dasar dari semua riset</h3>
+    <p>Sebelum daftar kata, pahami <strong>maksud pencarian</strong>:</p>
+    <table>
+      <tr><th>Intent</th><th>Contoh kueri</th><th>Kesiapan beli</th></tr>
+      <tr><td>Informasional</td><td>"apa itu inverter AC"</td><td>Rendah — sedang riset</td></tr>
+      <tr><td>Navigasional</td><td>"daikin indonesia"</td><td>Mencari merek tertentu</td></tr>
+      <tr><td>Komersial</td><td>"AC terbaik 1 PK 2026"</td><td>Sedang — membandingkan</td></tr>
+      <tr><td><strong>Transaksional</strong></td><td>"beli AC 1 PK murah Jakarta"</td><td><strong>Tinggi — siap beli</strong></td></tr>
+    </table>
+    <p>Pemula sebaiknya memprioritaskan keyword <strong>transaksional &amp; komersial</strong> karena ROI-nya paling cepat terlihat.</p>
+
+    <h3>4.2 Empat jenis match type</h3>
+    <p>Match type menentukan seberapa ketat keyword Anda mencocokkan kueri pengguna. Dari paling longgar ke paling ketat:</p>
+    <table>
+      <tr><th>Match Type</th><th>Penulisan</th><th>Jangkauan</th><th>Contoh: <code>sepatu lari</code> akan match…</th></tr>
+      <tr><td><strong>Broad match</strong></td><td><code>sepatu lari</code></td><td>Terluas</td><td>"sepatu olahraga", "sneakers jogging", bahkan kueri terkait — pakai SEMUA sinyal Google.</td></tr>
+      <tr><td><strong>Phrase match</strong></td><td><code>"sepatu lari"</code></td><td>Menengah</td><td>"beli sepatu lari pria", "sepatu lari nike" (urutan/makna frasa dipertahankan).</td></tr>
+      <tr><td><strong>Exact match</strong></td><td><code>[sepatu lari]</code></td><td>Tersempit</td><td>"sepatu lari", "sepatu untuk lari" (makna sama persis).</td></tr>
+      <tr><td><strong>Negative</strong></td><td><code>-gratis</code></td><td>Pengecualian</td><td>Memblokir iklan tampil untuk kueri yang mengandung kata itu.</td></tr>
+    </table>
+
+    <div class="callout warn">
+      <span class="h">Soal broad match: hati-hati</span>
+      Google merekomendasikan kombinasi <strong>broad match + Smart Bidding + Responsive Search Ads</strong>, dan menyebut 62% pengiklan pengguna Smart Bidding memakai broad match sebagai match type utama.<sup class="cit"><a href="https://business.google.com/us/resources/articles/reaching-the-right-customers-on-search/" target="_blank" rel="noopener">[1]</a></sup> Namun ini sebagian materi promosi Google. Praktisi (Search Engine Land, WordStream) memperingatkan broad match bisa <strong>memboroskan budget</strong> tanpa pengawasan. Klaim populer "upgrade exact ke broad = +35% konversi" bahkan <strong>tidak terbukti</strong> dalam verifikasi riset ini. <em>Aturan aman pemula:</em> mulai dengan <strong>phrase/exact</strong>, baru coba broad SETELAH conversion tracking &amp; Smart Bidding aktif, dan selalu dampingi dengan negative keywords.
+    </div>
+
+    <h3>4.3 Negative keywords — rem penghemat budget</h3>
+    <p>Negative keyword mencegah iklan Anda tampil untuk kata yang tidak relevan. Jika Anda menjual AC <em>baru</em>, tambahkan negative seperti <code>-bekas</code>, <code>-second</code>, <code>-servis</code>, <code>-gratis</code>, <code>-lowongan</code>. Ini salah satu cara <strong>tercepat memangkas klik sia-sia</strong>.<sup class="cit"><a href="https://www.wordstream.com/blog/ws/2018/06/06/negative-keyword-guide" target="_blank" rel="noopener">[2]</a></sup></p>
+    <ul>
+      <li>Bangun daftar negative dari <strong>laporan Search Terms</strong> (lihat Modul 10) — ini kueri asli yang memicu iklan Anda.</li>
+      <li>Buat daftar negative bersama (shared list) untuk kata generik: "gratis", "cara membuat", "diy", "lowongan", "tutorial".</li>
+      <li>Negative juga punya match type (broad/phrase/exact) — pahami agar tidak memblokir terlalu banyak.</li>
+    </ul>
+
+    <h3>4.4 Alat &amp; alur kerja riset keyword</h3>
+    <ol>
+      <li><strong>Google Keyword Planner</strong> (gratis di dalam Google Ads): cari ide keyword, lihat volume pencarian &amp; perkiraan bid.</li>
+      <li><strong>Google Search autocomplete &amp; "People also ask"</strong>: sumber ide long-tail gratis.</li>
+      <li><strong>Tools pihak ketiga</strong> (Semrush, Ubersuggest): analisis kompetitor &amp; difficulty.</li>
+      <li>Kelompokkan hasil ke dalam <strong>ad group bertema</strong> (Modul 3).</li>
+      <li>Prioritaskan <strong>long-tail</strong> (3+ kata): volume lebih kecil tapi intent &amp; konversi lebih tinggi, persaingan lebih murah.</li>
+    </ol>
+
+    <div class="callout tip">
+      <span class="h">Ringkasan</span>
+      Mulai sempit (phrase/exact) → kumpulkan data → perluas (broad) dengan pengawasan → terus tambah negative keyword. Riset keyword bukan kegiatan sekali jalan, melainkan siklus berkelanjutan.
+    </div>
+
+    <div class="pager">
+      <a data-go="3"><span class="dir">← Sebelumnya</span><br><strong>3. Struktur Akun</strong></a>
+      <a class="nx" data-go="5"><span class="dir">Berikutnya →</span><br><strong>5. Menulis Iklan</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] Google for Business — "Reaching the right customers on Search" <span class="badge primary">primary</span> · <a href="https://business.google.com/us/resources/articles/reaching-the-right-customers-on-search/" target="_blank" rel="noopener">business.google.com</a> <em>(materi promosi Google — baca kritis)</em></li>
+        <li>[2] WordStream — "The Last Guide to Negative Keywords You'll Ever Need" <span class="badge blog">blog</span> · <a href="https://www.wordstream.com/blog/ws/2018/06/06/negative-keyword-guide" target="_blank" rel="noopener">wordstream.com</a></li>
+        <li>Google Ads Help — "About keyword matching options" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7478529" target="_blank" rel="noopener">support.google.com/google-ads/answer/7478529</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 5 ============ -->
+  <section class="page" id="p5">
+    <div class="kicker">Modul 5 · Eksekusi</div>
+    <h2 class="title">Menulis Iklan yang Efektif</h2>
+    <p class="lead">Iklan adalah satu-satunya hal yang dilihat calon pelanggan. Iklan hebat menaikkan CTR, yang menaikkan Quality Score, yang menurunkan biaya — efek berantai yang menguntungkan.</p>
+
+    <h3>5.1 Responsive Search Ads (RSA) — format standar saat ini</h3>
+    <p>RSA adalah format iklan teks default untuk kampanye Search. Anda memberikan banyak <strong>headline</strong> dan <strong>deskripsi</strong>, lalu Google secara otomatis menguji dan mengombinasikannya untuk menemukan susunan terbaik per pengguna.</p>
+    <table>
+      <tr><th>Komponen</th><th>Jumlah</th><th>Batas karakter</th><th>Catatan</th></tr>
+      <tr><td>Headline</td><td>Sampai <strong>15</strong> (minimal isi banyak)</td><td>30 karakter</td><td>Minimal 3 tampil; sediakan ≥8–10 variasi.</td></tr>
+      <tr><td>Description</td><td>Sampai <strong>4</strong></td><td>90 karakter</td><td>Sediakan minimal 2–3 variasi.</td></tr>
+      <tr><td>Display path</td><td>2 kolom</td><td>15 karakter/kolom</td><td>Bagian URL yang tampil, mis. /servis-ac.</td></tr>
+    </table>
+
+    <h3>5.2 Anatomi headline yang kuat</h3>
+    <ul>
+      <li><strong>Masukkan keyword utama</strong> di beberapa headline → relevansi &amp; expected CTR naik.</li>
+      <li><strong>Sebutkan manfaat &amp; angka:</strong> "Garansi 1 Tahun", "Hemat 30%", "Teknisi 24 Jam".</li>
+      <li><strong>Sertakan CTA (call-to-action):</strong> "Pesan Sekarang", "Konsultasi Gratis".</li>
+      <li><strong>Bedakan dari kompetitor:</strong> harga, kecepatan, jaminan, lokasi ("Khusus Jakarta Selatan").</li>
+      <li>Variasikan sudut: satu fokus harga, satu fokus kepercayaan, satu fokus urgensi.</li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="h">Tentang Ad Strength &amp; pinning</span>
+      Google memberi indikator <strong>Ad Strength</strong> (Poor → Excellent) berdasarkan jumlah &amp; keragaman aset. Targetkan minimal "Good". <strong>Pinning</strong> (mengunci headline di posisi tertentu) berguna untuk kepatuhan/branding, tapi <em>membatasi kemampuan AI menguji kombinasi</em> — gunakan seperlunya.
+    </div>
+
+    <h3>5.3 Assets / Ad Extensions — perbesar iklan, gratis</h3>
+    <p>Assets (dulu "extensions") menambah informasi di bawah iklan, membuatnya lebih besar &amp; menonjol — dan ingat, <em>perkiraan dampak aset adalah salah satu dari 6 faktor Ad Rank</em> (Modul 1). Yang wajib dipasang:</p>
+    <div class="grid cols-2">
+      <div class="card"><h4>Sitelink</h4><p>Tautan tambahan ke halaman spesifik (mis. "Harga", "Testimoni", "Kontak").</p></div>
+      <div class="card"><h4>Callout</h4><p>Frasa pendek keunggulan: "Gratis Survei", "Bergaransi", "Buka 24 Jam".</p></div>
+      <div class="card"><h4>Structured Snippet</h4><p>Daftar fitur/layanan berkategori, mis. Jenis: Cuci AC, Isi Freon, Bongkar Pasang.</p></div>
+      <div class="card"><h4>Call</h4><p>Tombol telepon langsung — sangat penting untuk bisnis jasa lokal &amp; mobile.</p></div>
+      <div class="card"><h4>Location</h4><p>Alamat &amp; peta (terhubung Google Business Profile).</p></div>
+      <div class="card"><h4>Price / Promotion / Image</h4><p>Tampilkan harga, promo diskon, atau gambar produk untuk menarik perhatian.</p></div>
+    </div>
+    <div class="callout warn">
+      <span class="h">Aturan emas</span>
+      Pasang <strong>semua assets yang relevan</strong>. Mereka gratis untuk dibuat, menaikkan CTR, dan memperkuat Ad Rank. Tidak memasang extension = membiarkan keunggulan kompetitif di atas meja.
+    </div>
+
+    <h3>5.4 Selaraskan iklan → keyword → landing page</h3>
+    <p>Tiga elemen ini harus "satu cerita". Jika keyword "servis AC Jakarta", iklan menyebut servis AC Jakarta, dan landing page menampilkan layanan servis AC di Jakarta (bukan homepage umum). Keselarasan ini langsung meningkatkan <strong>Ad Relevance</strong> dan <strong>Landing Page Experience</strong> — dua dari tiga komponen Quality Score (Modul 1).</p>
+
+    <div class="pager">
+      <a data-go="4"><span class="dir">← Sebelumnya</span><br><strong>4. Riset Keyword</strong></a>
+      <a class="nx" data-go="6"><span class="dir">Berikutnya →</span><br><strong>6. Strategi Bidding</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>Google Ads Help — "About responsive search ads" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7684791" target="_blank" rel="noopener">support.google.com/google-ads/answer/7684791</a></li>
+        <li>Google Ads Help — "About ad assets / extensions" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7332837" target="_blank" rel="noopener">support.google.com/google-ads/answer/7332837</a></li>
+        <li>Google Ads Help — "About Ad Strength" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/9921843" target="_blank" rel="noopener">support.google.com/google-ads/answer/9921843</a></li>
+        <li>Prinsip relevansi keyword–iklan–landing page diturunkan dari komponen Quality Score (Modul 1) <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7050591?hl=en" target="_blank" rel="noopener">support.google.com/google-ads/answer/7050591</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 6 ============ -->
+  <section class="page" id="p6">
+    <div class="kicker">Modul 6 · Eksekusi</div>
+    <h2 class="title">Strategi Bidding</h2>
+    <p class="lead">Bidding adalah cara Anda memberi tahu Google berapa nilai sebuah klik/konversi bagi bisnis. Pilihan strategi menentukan apakah Anda mengejar trafik, leads, atau profit.</p>
+
+    <h3>6.1 Dua keluarga besar: Manual vs Otomatis (Smart Bidding)</h3>
+    <table>
+      <tr><th>Strategi</th><th>Optimasi untuk</th><th>Butuh conversion tracking?</th><th>Cocok saat</th></tr>
+      <tr><td><strong>Manual CPC</strong></td><td>Kontrol penuh bid per keyword</td><td>Tidak wajib</td><td>Belajar, akun sangat kecil, ingin kendali manual.</td></tr>
+      <tr><td><strong>Maximize Clicks</strong></td><td>Sebanyak mungkin klik dalam budget</td><td>Tidak wajib</td><td>Fase awal mengumpulkan trafik/data.</td></tr>
+      <tr><td><strong>Maximize Conversions</strong></td><td>Sebanyak mungkin konversi</td><td><strong>Ya</strong></td><td>Sudah ada tracking, ingin volume konversi.</td></tr>
+      <tr><td><strong>Target CPA</strong></td><td>Konversi pada biaya per akuisisi target</td><td><strong>Ya</strong></td><td>Punya target biaya per lead/sale tetap.</td></tr>
+      <tr><td><strong>Target ROAS</strong></td><td>Nilai konversi pada rasio return target</td><td><strong>Ya (dengan nilai)</strong></td><td>E-commerce, fokus profit/omzet.</td></tr>
+      <tr><td><strong>Maximize Conversion Value</strong></td><td>Total nilai konversi tertinggi</td><td><strong>Ya (dengan nilai)</strong></td><td>Ingin omzet maksimal dalam budget.</td></tr>
+    </table>
+
+    <h3>6.2 Target CPA — dijelaskan resmi Google</h3>
+    <p><strong>Target CPA</strong> adalah strategi bid otomatis yang <em>"mengatur bid untuk Anda agar mendapat sebanyak mungkin konversi pada target cost-per-action yang Anda tetapkan."</em><sup class="cit"><a href="https://support.google.com/google-ads/answer/6268632?hl=en" target="_blank" rel="noopener">[1]</a></sup> Google menetapkan bid memakai <strong>data historis kampanye + sinyal lelang real-time</strong> seperti perangkat, browser, lokasi, waktu, dan remarketing list.<sup class="cit"><a href="https://support.google.com/google-ads/answer/7065882" target="_blank" rel="noopener">[2]</a></sup></p>
+    <div class="callout">
+      <span class="h">Catatan teknis 2026</span>
+      Di antarmuka terbaru, Target CPA kini merupakan algoritma yang sama dengan <em>"Maximize Conversions dengan target CPA opsional"</em>. Konsolidasi UI ini tidak mengubah cara kerjanya — hanya cara Anda mengaturnya.
+    </div>
+
+    <h3>6.3 Target CPA vs Target ROAS — pilih yang mana?</h3>
+    <ul>
+      <li><strong>Target CPA</strong> cocok untuk <strong>lead generation</strong> di mana setiap konversi bernilai relatif sama (mis. satu form submit = satu lead). Anda menetapkan "saya mau bayar maksimal Rp50.000 per lead".</li>
+      <li><strong>Target ROAS</strong> cocok untuk <strong>e-commerce</strong> di mana nilai transaksi bervariasi. Anda menetapkan "untuk tiap Rp1 iklan, saya mau Rp5 omzet" (ROAS 500%). Ini butuh pelacakan <em>nilai konversi</em>, bukan hanya jumlahnya.</li>
+    </ul>
+
+    <h3>6.4 Alur perjalanan bidding yang disarankan</h3>
+    <ol>
+      <li><strong>Mulai:</strong> Manual CPC atau Maximize Clicks untuk mengumpulkan data &amp; klik awal.</li>
+      <li><strong>Pasang conversion tracking</strong> (Modul 8) — ini syarat mutlak Smart Bidding.</li>
+      <li><strong>Kumpulkan ~15–30 konversi/bulan</strong> per kampanye agar algoritma punya cukup data.</li>
+      <li><strong>Beralih ke Maximize Conversions</strong>, lalu setelah stabil tambahkan <strong>Target CPA</strong>.</li>
+      <li><strong>E-commerce:</strong> naik ke <strong>Target ROAS</strong> begitu nilai konversi terlacak akurat.</li>
+    </ol>
+
+    <div class="callout warn">
+      <span class="h">Jangan sampai</span>
+      Memakai Smart Bidding (Target CPA/ROAS) <strong>tanpa conversion tracking yang benar</strong> = menyuruh AI mengoptimasi sesuatu yang tidak bisa ia lihat. Hasilnya pemborosan. Selalu pastikan Modul 8 beres lebih dulu.
+    </div>
+
+    <div class="pager">
+      <a data-go="5"><span class="dir">← Sebelumnya</span><br><strong>5. Menulis Iklan</strong></a>
+      <a class="nx" data-go="7"><span class="dir">Berikutnya →</span><br><strong>7. Budget &amp; Metrik</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] Google Ads Help — "About Target CPA bidding" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/6268632?hl=en" target="_blank" rel="noopener">support.google.com/google-ads/answer/6268632</a></li>
+        <li>[2] Google Ads Help — "Set bids with Target CPA / real-time signals" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7065882" target="_blank" rel="noopener">support.google.com/google-ads/answer/7065882</a></li>
+        <li>GRO AS — "Smart Bidding Strategy Guide 2026: Target CPA vs Target ROAS" <span class="badge blog">blog</span> · <a href="https://groas.ai/post/google-ads-smart-bidding-strategy-guide-2026-target-cpa-vs-target-roas" target="_blank" rel="noopener">groas.ai</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 7 ============ -->
+  <section class="page" id="p7">
+    <div class="kicker">Modul 7 · Eksekusi</div>
+    <h2 class="title">Budget &amp; Metrik Penting</h2>
+    <p class="lead">"Yang tidak diukur, tidak bisa diperbaiki." Modul ini membekali Anda dengan kosakata angka yang dipakai setiap spesialis Google Ads, plus benchmark acuan.</p>
+
+    <h3>7.1 Cara budget bekerja</h3>
+    <ul>
+      <li>Budget diatur di <strong>level campaign</strong>, dalam bentuk <strong>rata-rata harian</strong>.</li>
+      <li>Google bisa membelanjakan <strong>sampai 2× budget harian</strong> di hari tertentu (untuk menangkap peluang), tapi <strong>tidak melebihi budget bulanan</strong> = budget harian × 30,4.</li>
+      <li>Jika budget habis lebih awal tiap hari, iklan berhenti tampil — pertimbangkan menaikkan budget atau mempersempit targeting.</li>
+    </ul>
+
+    <h3>7.2 Metrik inti yang wajib Anda kuasai</h3>
+    <table>
+      <tr><th>Metrik</th><th>Arti</th><th>Rumus</th></tr>
+      <tr><td><strong>Impressions</strong></td><td>Berapa kali iklan tampil</td><td>—</td></tr>
+      <tr><td><strong>CTR</strong> (Click-Through Rate)</td><td>% tampilan yang diklik</td><td>Klik ÷ Impressions</td></tr>
+      <tr><td><strong>CPC</strong> (Cost Per Click)</td><td>Biaya rata-rata per klik</td><td>Biaya ÷ Klik</td></tr>
+      <tr><td><strong>Conversion Rate</strong></td><td>% klik yang jadi konversi</td><td>Konversi ÷ Klik</td></tr>
+      <tr><td><strong>CPA</strong> (Cost Per Acquisition)</td><td>Biaya per konversi/lead</td><td>Biaya ÷ Konversi</td></tr>
+      <tr><td><strong>ROAS</strong> (Return on Ad Spend)</td><td>Omzet per rupiah iklan</td><td>Nilai Konversi ÷ Biaya</td></tr>
+      <tr><td><strong>Impression Share</strong></td><td>% tampilan yang Anda dapat dari total yang tersedia</td><td>Impr. didapat ÷ Impr. layak</td></tr>
+    </table>
+
+    <h3>7.3 Benchmark industri (acuan, bukan target mutlak)</h3>
+    <p>Data dari WordStream/LocaliQ, lintas 23 industri (berbasis pasar AS/USD):<sup class="cit"><a href="https://www.wordstream.com/blog/2026-google-ads-benchmarks" target="_blank" rel="noopener">[1]</a></sup></p>
+    <div class="grid cols-3">
+      <div class="card"><div class="stat">6,64%</div><div class="stat-l">Rata-rata CTR Search (2026; 6,66% di 2025)</div></div>
+      <div class="card"><div class="stat">$5,26</div><div class="stat-l">Rata-rata CPC</div></div>
+      <div class="card"><div class="stat">7,52%</div><div class="stat-l">Rata-rata Conversion Rate</div></div>
+      <div class="card"><div class="stat">$70,11</div><div class="stat-l">Rata-rata Cost per Lead</div></div>
+    </div>
+    <div class="callout warn">
+      <span class="h">Baca benchmark dengan kritis</span>
+      Angka ini <strong>rata-rata agregat dengan variansi industri yang besar</strong> — mis. cost-per-lead pengacara bisa $131,63 sementara bengkel hanya $28,50.<sup class="cit"><a href="https://www.wordstream.com/blog/2025-google-ads-benchmarks" target="_blank" rel="noopener">[2]</a></sup> Dataset 2026 juga mencampur Google + Microsoft Ads. Dan semuanya <strong>berbasis USD/pasar AS</strong> — untuk Indonesia, CPC umumnya jauh lebih rendah dalam IDR. Pakai sebagai <em>pembanding arah</em>, lalu bangun benchmark Anda sendiri dari data akun.
+    </div>
+
+    <h3>7.4 Hubungan antar metrik (cara berpikir seorang ahli)</h3>
+    <pre style="background:var(--code);border:1px solid var(--border);border-radius:12px;padding:18px;overflow:auto;font-size:13.5px;line-height:1.7"><code>Biaya iklan  →  Klik  →  Konversi  →  Omzet
+   │            │          │            │
+  CPC ────────┘          │            │
+        CTR (Impr→Klik)  │            │
+              Conv. Rate ┘            │
+                    CPA = Biaya/Konversi
+                    ROAS = Omzet/Biaya</code></pre>
+    <p>Untuk menurunkan <strong>CPA</strong>, Anda bisa: turunkan CPC (naikkan Quality Score), atau naikkan conversion rate (perbaiki landing page &amp; targeting). Untuk menaikkan <strong>ROAS</strong>: fokuskan budget ke keyword/produk dengan nilai konversi tertinggi.</p>
+
+    <div class="pager">
+      <a data-go="6"><span class="dir">← Sebelumnya</span><br><strong>6. Strategi Bidding</strong></a>
+      <a class="nx" data-go="8"><span class="dir">Berikutnya →</span><br><strong>8. Conversion Tracking</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] WordStream/LocaliQ — "2026 Google Ads Benchmarks" <span class="badge secondary">secondary</span> · <a href="https://www.wordstream.com/blog/2026-google-ads-benchmarks" target="_blank" rel="noopener">wordstream.com/blog/2026-google-ads-benchmarks</a></li>
+        <li>[2] WordStream/LocaliQ — "2025 Google Ads Benchmarks" <span class="badge secondary">secondary</span> · <a href="https://www.wordstream.com/blog/2025-google-ads-benchmarks" target="_blank" rel="noopener">wordstream.com/blog/2025-google-ads-benchmarks</a></li>
+        <li>Search Engine Journal — "What Is a Good CTR for Google Ads?" <span class="badge secondary">secondary</span> · <a href="https://www.searchenginejournal.com/what-is-a-good-ctr-for-google-ads/492785/" target="_blank" rel="noopener">searchenginejournal.com</a></li>
+        <li>Google Ads Help — "About campaign budgets" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/6385083" target="_blank" rel="noopener">support.google.com/google-ads/answer/6385083</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 8 ============ -->
+  <section class="page" id="p8">
+    <div class="kicker">Modul 8 · Lanjutan</div>
+    <h2 class="title">Conversion Tracking &amp; GA4</h2>
+    <p class="lead">Tanpa pelacakan konversi, Anda terbang buta — tahu berapa yang dibelanjakan, tapi tidak tahu apa hasilnya. Ini modul paling penting untuk profitabilitas.</p>
+
+    <h3>8.1 Apa itu konversi?</h3>
+    <p>Konversi adalah <strong>aksi bernilai</strong> yang Anda ingin pengunjung lakukan: pembelian, pengisian form, telepon, klik WhatsApp, sign-up, atau add-to-cart. Anda mendefinisikan sendiri mana yang dihitung sebagai konversi.</p>
+
+    <h3>8.2 Tiga cara umum melacak konversi</h3>
+    <div class="grid cols-3">
+      <div class="card"><h4>Google Tag (gtag.js)</h4><p>Pasang tag global Google di seluruh situs, lalu definisikan aksi konversi di Google Ads. Cara paling langsung.</p></div>
+      <div class="card"><h4>Google Tag Manager (GTM)</h4><p>Container yang mengelola semua tag tanpa mengedit kode tiap kali. Skalabel &amp; rapi untuk situs kompleks.</p></div>
+      <div class="card"><h4>Impor dari GA4</h4><p>Tandai event di Google Analytics 4 sebagai konversi, lalu impor ke Google Ads. Satu pelacakan, dua platform.</p></div>
+    </div>
+
+    <h3>8.3 Hubungan Google Ads ↔ GA4</h3>
+    <ul>
+      <li><strong>GA4 berbasis event.</strong> Setiap interaksi (page_view, click, purchase) adalah event. Anda menandai event penting sebagai <em>key event/conversion</em>.</li>
+      <li><strong>Tautkan (link) akun</strong> Google Ads dengan GA4 agar audience &amp; konversi mengalir dua arah.</li>
+      <li>Anda bisa mengimpor konversi GA4 ke Google Ads — berguna agar Smart Bidding (Modul 6) punya data untuk dioptimasi.</li>
+    </ul>
+
+    <h3>8.4 Enhanced Conversions &amp; Consent Mode</h3>
+    <p>Dua fitur penting di era privasi 2025–2026:</p>
+    <ul>
+      <li><strong>Enhanced Conversions:</strong> mengirim data pelanggan yang sudah di-<em>hash</em> (email/telepon, aman) untuk mencocokkan konversi yang hilang akibat pembatasan cookie. Meningkatkan akurasi pengukuran.<sup class="cit"><a href="https://groas.ai/post/ga4-enhanced-conversions-setup-mistakes-that-kill-attribution" target="_blank" rel="noopener">[1]</a></sup></li>
+      <li><strong>Consent Mode v2:</strong> menyesuaikan perilaku tag berdasarkan persetujuan cookie pengunjung; Google memodelkan konversi yang hilang saat consent ditolak. Wajib untuk kepatuhan di banyak wilayah.</li>
+    </ul>
+
+    <div class="callout danger">
+      <span class="h">Kesalahan tracking yang paling sering &amp; mematikan</span>
+      <ul style="margin:6px 0">
+        <li><strong>Tag dobel</strong> (terpasang via gtag DAN GTM) → konversi terhitung 2×, data palsu.</li>
+        <li><strong>Menghitung konversi "Every" vs "One"</strong> salah — untuk lead pakai "One", untuk penjualan berulang pakai "Every".</li>
+        <li><strong>Tidak ada nilai konversi</strong> → Target ROAS mustahil dipakai.</li>
+        <li><strong>Tag tidak menyala di halaman thank-you</strong> → konversi nol padahal ada penjualan.</li>
+      </ul>
+      Ini menyebabkan atribusi rusak dan Smart Bidding salah belajar.<sup class="cit"><a href="https://www.analyticsmania.com/post/google-ads-conversion-tracking-not-working/" target="_blank" rel="noopener">[2]</a></sup>
+    </div>
+
+    <h3>8.5 Checklist verifikasi</h3>
+    <ol>
+      <li>Pasang Google Tag / GTM di semua halaman.</li>
+      <li>Definisikan aksi konversi (dengan kategori &amp; nilai yang benar) di Google Ads.</li>
+      <li>Gunakan <strong>Google Tag Assistant</strong> / Preview mode GTM untuk memastikan tag menyala.</li>
+      <li>Lakukan transaksi/uji nyata, cek konversi muncul dalam 24–48 jam.</li>
+      <li>Aktifkan Enhanced Conversions &amp; Consent Mode v2.</li>
+      <li>Tautkan GA4 ↔ Google Ads.</li>
+    </ol>
+
+    <div class="pager">
+      <a data-go="7"><span class="dir">← Sebelumnya</span><br><strong>7. Budget &amp; Metrik</strong></a>
+      <a class="nx" data-go="9"><span class="dir">Berikutnya →</span><br><strong>9. Targeting &amp; Audience</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] GRO AS — "GA4 Enhanced Conversions Setup Mistakes That Kill Attribution" <span class="badge blog">blog</span> · <a href="https://groas.ai/post/ga4-enhanced-conversions-setup-mistakes-that-kill-attribution" target="_blank" rel="noopener">groas.ai</a></li>
+        <li>[2] Analytics Mania — "Google Ads Conversion Tracking Not Working?" <span class="badge blog">blog</span> · <a href="https://www.analyticsmania.com/post/google-ads-conversion-tracking-not-working/" target="_blank" rel="noopener">analyticsmania.com</a></li>
+        <li>GRO AS — "Google Ads Conversion Tracking Setup 2026 (GA4, Enhanced Conversions, Consent Mode)" <span class="badge blog">blog</span> · <a href="https://groas.ai/post/google-ads-conversion-tracking-setup-2026-the-complete-guide-ga4-enhanced-conversions-consent-mode" target="_blank" rel="noopener">groas.ai</a></li>
+        <li>Google Ads Help — "About conversion tracking" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/1722022" target="_blank" rel="noopener">support.google.com/google-ads/answer/1722022</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 9 ============ -->
+  <section class="page" id="p9">
+    <div class="kicker">Modul 9 · Lanjutan</div>
+    <h2 class="title">Targeting &amp; Audience</h2>
+    <p class="lead">Keyword menjawab "apa yang dicari"; audience menjawab "siapa orangnya". Menggabungkan keduanya membuat budget Anda menemukan orang yang tepat.</p>
+
+    <h3>9.1 Lapisan-lapisan targeting</h3>
+    <table>
+      <tr><th>Lapisan</th><th>Contoh</th><th>Kegunaan</th></tr>
+      <tr><td><strong>Lokasi</strong></td><td>Kota, radius, negara</td><td>Tampil hanya di area layanan Anda — penghemat budget besar.</td></tr>
+      <tr><td><strong>Bahasa</strong></td><td>Indonesia, Inggris</td><td>Cocokkan dengan bahasa audiens.</td></tr>
+      <tr><td><strong>Jadwal (ad schedule)</strong></td><td>Jam kerja, akhir pekan</td><td>Tayang saat konversi paling mungkin terjadi.</td></tr>
+      <tr><td><strong>Perangkat</strong></td><td>Mobile, desktop</td><td>Sesuaikan bid berdasarkan performa per device.</td></tr>
+      <tr><td><strong>Demografi</strong></td><td>Usia, gender, status orang tua, penghasilan</td><td>Persempit ke segmen paling menguntungkan.</td></tr>
+    </table>
+
+    <h3>9.2 Jenis-jenis audience</h3>
+    <div class="grid cols-2">
+      <div class="card"><h4>Affinity</h4><p>Minat &amp; gaya hidup jangka panjang (mis. "pecinta otomotif", "foodies"). Untuk awareness/upper-funnel.</p></div>
+      <div class="card"><h4>In-Market</h4><p>Orang yang <strong>aktif meneliti/berniat membeli</strong> kategori tertentu sekarang (mis. "in-market: AC"). Intent tinggi — sangat berharga.</p></div>
+      <div class="card"><h4>Remarketing</h4><p>Orang yang sudah pernah berinteraksi dengan situs/app/video Anda. Konversi biasanya jauh lebih tinggi &amp; murah.</p></div>
+      <div class="card"><h4>Customer Match</h4><p>Unggah daftar email/telepon pelanggan (di-hash) untuk menargetkan atau membuat lookalike.</p></div>
+    </div>
+
+    <h3>9.3 Remarketing — senjata ROI tertinggi</h3>
+    <p>Mayoritas pengunjung tidak membeli di kunjungan pertama. Remarketing menampilkan kembali iklan kepada mereka di seluruh jaringan Google. Strategi umum:</p>
+    <ul>
+      <li><strong>Segmentasi berdasarkan perilaku:</strong> pengunjung halaman produk vs yang sudah add-to-cart vs yang sudah beli (untuk upsell).</li>
+      <li><strong>Dynamic remarketing</strong> (e-commerce): menampilkan produk persis yang dilihat pengguna.</li>
+      <li>Kecualikan (exclude) yang sudah konversi agar tidak membuang budget.</li>
+    </ul>
+
+    <h3>9.4 Observation vs Targeting</h3>
+    <div class="callout">
+      <span class="h">Bedakan dua mode ini</span>
+      <strong>Targeting:</strong> mempersempit — iklan HANYA tampil ke audience itu. <strong>Observation:</strong> tidak mempersempit — iklan tetap tampil luas, tapi Anda mengamati performa segmen &amp; bisa menyesuaikan bid. Untuk kampanye Search, mulailah dengan <strong>Observation</strong> agar tidak terlalu membatasi jangkauan, lalu naikkan bid untuk segmen yang terbukti bagus.
+    </div>
+
+    <div class="callout tip">
+      <span class="h">Praktik baik</span>
+      Lapiskan in-market + demografi di atas keyword untuk Search; andalkan remarketing untuk Display; pada PMax/Demand Gen, audience menjadi <em>signal</em> bagi AI (Modul 2). Selalu bangun daftar remarketing sejak hari pertama — datanya butuh waktu menumpuk.
+    </div>
+
+    <div class="pager">
+      <a data-go="8"><span class="dir">← Sebelumnya</span><br><strong>8. Conversion Tracking</strong></a>
+      <a class="nx" data-go="10"><span class="dir">Berikutnya →</span><br><strong>10. Optimasi &amp; Testing</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>Google Ads Help — "About audience targeting" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/2497941" target="_blank" rel="noopener">support.google.com/google-ads/answer/2497941</a></li>
+        <li>Google Ads Help — "About remarketing" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/2453998" target="_blank" rel="noopener">support.google.com/google-ads/answer/2453998</a></li>
+        <li>Google Ads Help — "Targeting vs Observation" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7365594" target="_blank" rel="noopener">support.google.com/google-ads/answer/7365594</a></li>
+        <li>Google Ads Help — "About Customer Match" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/6379332" target="_blank" rel="noopener">support.google.com/google-ads/answer/6379332</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 10 ============ -->
+  <section class="page" id="p10">
+    <div class="kicker">Modul 10 · Lanjutan</div>
+    <h2 class="title">Optimasi &amp; A/B Testing</h2>
+    <p class="lead">Membuat kampanye hanyalah 20% pekerjaan. 80% sisanya adalah optimasi berkelanjutan: membaca data, memotong yang boros, menggandakan yang menang.</p>
+
+    <h3>10.1 Laporan Search Terms — tambang emas</h3>
+    <p>Laporan <strong>Search Terms</strong> menunjukkan <em>kueri asli</em> yang diketik orang sebelum iklan Anda muncul (berbeda dari keyword yang Anda pasang). Ini fondasi optimasi:</p>
+    <ul>
+      <li>Kueri relevan berperforma baik → <strong>tambahkan sebagai keyword</strong> baru.</li>
+      <li>Kueri tidak relevan/boros → <strong>tambahkan sebagai negative keyword</strong> (Modul 4).</li>
+      <li>Lakukan rutin — ini cara paling langsung memangkas pemborosan, terutama jika memakai broad match.</li>
+    </ul>
+
+    <h3>10.2 Eksperimen &amp; A/B testing</h3>
+    <p>Google Ads punya fitur <strong>Experiments</strong> untuk menguji perubahan secara terkontrol (membagi trafik 50/50) tanpa menebak-nebak:</p>
+    <ul>
+      <li><strong>Uji satu variabel pada satu waktu</strong> — strategi bidding, landing page, atau struktur — agar tahu mana yang menyebabkan perubahan.</li>
+      <li><strong>RSA menguji headline/deskripsi otomatis</strong>, tapi Anda tetap bisa menguji <em>dua RSA berbeda</em> dalam satu ad group untuk menguji sudut pesan.</li>
+      <li>Beri eksperimen <strong>waktu cukup</strong> (≥2–4 minggu) &amp; volume cukup agar hasilnya signifikan secara statistik — jangan ambil kesimpulan dari 10 klik.</li>
+    </ul>
+
+    <div class="callout warn">
+      <span class="h">Kesabaran &amp; learning period</span>
+      Setiap perubahan besar (terutama strategi bidding) memicu <strong>learning period</strong> di mana performa bisa fluktuatif ±1–2 minggu. Jangan panik dan mengubah-ubah setiap hari — itu justru me-reset pembelajaran algoritma. Beri waktu, lalu evaluasi.
+    </div>
+
+    <h3>10.3 Rutinitas optimasi (checklist)</h3>
+    <table>
+      <tr><th>Frekuensi</th><th>Tindakan</th></tr>
+      <tr><td><strong>Harian</strong> (awal kampanye)</td><td>Pastikan iklan aktif, cek anomali biaya/spend, tidak ada disapproval.</td></tr>
+      <tr><td><strong>Mingguan</strong></td><td>Review Search Terms → tambah keyword/negative; cek CTR &amp; Quality Score; pause keyword/iklan boros; uji iklan baru.</td></tr>
+      <tr><td><strong>Bulanan</strong></td><td>Analisis CPA/ROAS per campaign &amp; ad group; realokasi budget ke pemenang; evaluasi bidding; cek impression share &amp; landing page.</td></tr>
+      <tr><td><strong>Kuartalan</strong></td><td>Audit struktur akun; uji jenis kampanye baru; review audience &amp; bid adjustment; refresh kreatif.</td></tr>
+    </table>
+
+    <h3>10.4 Prinsip realokasi budget</h3>
+    <p>Aturan sederhana yang ampuh: <strong>pindahkan budget dari yang berperforma buruk ke yang berperforma baik.</strong> Identifikasi 20% keyword/kampanye yang menghasilkan 80% konversi (prinsip Pareto), perkuat mereka, dan pangkas sisanya.</p>
+
+    <div class="pager">
+      <a data-go="9"><span class="dir">← Sebelumnya</span><br><strong>9. Targeting &amp; Audience</strong></a>
+      <a class="nx" data-go="11"><span class="dir">Berikutnya →</span><br><strong>11. Kesalahan Pemula</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>Google Ads Help — "About the search terms report" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/2472708" target="_blank" rel="noopener">support.google.com/google-ads/answer/2472708</a></li>
+        <li>Google Ads Help — "About campaign experiments" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/6260650" target="_blank" rel="noopener">support.google.com/google-ads/answer/6260650</a></li>
+        <li>WordStream — "The Last Guide to Negative Keywords" (untuk siklus Search Terms → negative) <span class="badge blog">blog</span> · <a href="https://www.wordstream.com/blog/ws/2018/06/06/negative-keyword-guide" target="_blank" rel="noopener">wordstream.com</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 11 ============ -->
+  <section class="page" id="p11">
+    <div class="kicker">Modul 11 · Naik Kelas</div>
+    <h2 class="title">15 Kesalahan Umum Pemula</h2>
+    <p class="lead">Mengetahui jebakan ini di awal bisa menyelamatkan jutaan rupiah budget. Hampir setiap pemula melakukan setidaknya setengah dari daftar ini.</p>
+
+    <div class="grid cols-2">
+      <div class="card"><h4>1. Tidak memasang conversion tracking</h4><p>Beriklan tanpa tahu hasil. Perbaikan: selesaikan Modul 8 sebelum scaling.</p></div>
+      <div class="card"><h4>2. Mengabaikan negative keywords</h4><p>Budget bocor ke kueri tak relevan. Perbaikan: review Search Terms mingguan.</p></div>
+      <div class="card"><h4>3. Broad match tanpa pengawasan</h4><p>Jangkauan liar, klik sia-sia. Perbaikan: mulai phrase/exact + negative + Smart Bidding.</p></div>
+      <div class="card"><h4>4. Mengarahkan iklan ke homepage</h4><p>Landing page tidak relevan → konversi rendah. Perbaikan: halaman tujuan spesifik.</p></div>
+      <div class="card"><h4>5. Satu ad group, ratusan keyword</h4><p>Relevansi &amp; Quality Score hancur. Perbaikan: ad group bertema (Modul 3).</p></div>
+      <div class="card"><h4>6. Hanya 1 iklan per ad group</h4><p>Tidak ada bahan untuk dioptimasi. Perbaikan: ≥2 RSA, isi banyak aset.</p></div>
+      <div class="card"><h4>7. Tidak memakai ad extensions/assets</h4><p>Iklan kecil, CTR rendah. Perbaikan: pasang semua aset relevan (Modul 5).</p></div>
+      <div class="card"><h4>8. Smart Bidding tanpa data konversi</h4><p>AI mengoptimasi kebutaan. Perbaikan: kumpulkan konversi dulu (Modul 6).</p></div>
+      <div class="card"><h4>9. Target lokasi terlalu luas</h4><p>Tampil di area yang tak dilayani. Perbaikan: persempit ke area layanan.</p></div>
+      <div class="card"><h4>10. Mengubah setelan terlalu sering</h4><p>Me-reset learning period. Perbaikan: beri waktu 1–2 minggu, lalu evaluasi.</p></div>
+      <div class="card"><h4>11. Budget terlalu tipis menyebar</h4><p>Tiap kampanye kekurangan data. Perbaikan: fokuskan budget ke sedikit kampanye dulu.</p></div>
+      <div class="card"><h4>12. Mengejar posisi #1 / CTR tinggi saja</h4><p>Klik banyak tapi tak untung. Perbaikan: optimasi ke konversi/ROAS, bukan vanity metric.</p></div>
+      <div class="card"><h4>13. Mengabaikan mobile experience</h4><p>Halaman lambat di HP → bounce. Perbaikan: cek kecepatan &amp; tampilan mobile.</p></div>
+      <div class="card"><h4>14. Tidak memakai setting "Search Network only"</h4><p>"Display expansion" diam-diam menghabiskan budget. Perbaikan: pisahkan Search &amp; Display.</p></div>
+      <div class="card"><h4>15. "Set and forget"</h4><p>Kampanye dibiarkan tanpa optimasi. Perbaikan: jalankan rutinitas Modul 10.</p></div>
+    </div>
+
+    <div class="callout danger">
+      <span class="h">Mitos yang harus dibuang</span>
+      Klaim viral bahwa "upgrade keyword exact ke broad otomatis menghasilkan +35% konversi" <strong>TIDAK terbukti</strong> ketika diverifikasi terhadap sumber — ia berasal dari materi promosi dan ditolak dalam pengecekan riset kursus ini. Jangan mengubah strategi hanya karena janji angka ajaib; uji sendiri dengan Experiments (Modul 10).
+    </div>
+
+    <div class="pager">
+      <a data-go="10"><span class="dir">← Sebelumnya</span><br><strong>10. Optimasi &amp; Testing</strong></a>
+      <a class="nx" data-go="12"><span class="dir">Berikutnya →</span><br><strong>12. Hemat Budget &amp; ROI</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>Disusun dari prinsip resmi Google Ads Help (struktur, Quality Score, bidding) yang dibahas di Modul 1–10 <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads" target="_blank" rel="noopener">support.google.com/google-ads</a></li>
+        <li>Klaim "broad = +35% konversi" yang ditolak verifikasi berasal dari <a href="https://business.google.com/us/resources/articles/reaching-the-right-customers-on-search/" target="_blank" rel="noopener">business.google.com</a> <span class="badge primary">primary</span> — dikutip sebagai contoh klaim yang TIDAK terverifikasi.</li>
+        <li>Analytics Mania — kesalahan umum conversion tracking <span class="badge blog">blog</span> · <a href="https://www.analyticsmania.com/post/google-ads-conversion-tracking-not-working/" target="_blank" rel="noopener">analyticsmania.com</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 12 ============ -->
+  <section class="page" id="p12">
+    <div class="kicker">Modul 12 · Naik Kelas</div>
+    <h2 class="title">Hemat Budget &amp; Naikkan ROI</h2>
+    <p class="lead">Tujuan akhir bukan menghabiskan budget paling sedikit, melainkan menghasilkan keuntungan paling besar per rupiah. Berikut taktik berdampak tinggi.</p>
+
+    <h3>12.1 Turunkan biaya dari akar: kualitas</h3>
+    <p>Ingat dari Modul 1: <em>"Iklan berkualitas lebih tinggi sering kali menghasilkan CPC lebih rendah."</em><sup class="cit"><a href="https://support.google.com/google-ads/answer/1722122" target="_blank" rel="noopener">[1]</a></sup> Cara paling fundamental menghemat budget adalah menaikkan Quality Score:</p>
+    <ul>
+      <li>Naikkan <strong>relevansi iklan</strong> — masukkan keyword ke headline.</li>
+      <li>Perbaiki <strong>landing page</strong> — relevan, cepat, mobile-friendly.</li>
+      <li>Naikkan <strong>expected CTR</strong> — iklan lebih menarik + semua extension terpasang.</li>
+    </ul>
+
+    <h3>12.2 Sepuluh taktik penghematan praktis</h3>
+    <ol>
+      <li><strong>Negative keywords agresif</strong> — pemangkas pemborosan #1 (Modul 4).</li>
+      <li><strong>Geo-targeting ketat</strong> — jangan bayar klik dari luar area layanan.</li>
+      <li><strong>Ad scheduling</strong> — kurangi/hentikan tayang di jam yang tak pernah konversi.</li>
+      <li><strong>Bid adjustment per device</strong> — turunkan bid di perangkat berperforma buruk.</li>
+      <li><strong>Fokus long-tail keyword</strong> — lebih murah, intent lebih tinggi.</li>
+      <li><strong>Pause keyword/iklan boros</strong> — yang biaya tinggi tapi nol konversi.</li>
+      <li><strong>Tingkatkan conversion rate landing page</strong> — CPA turun tanpa menyentuh bid.</li>
+      <li><strong>Manfaatkan remarketing</strong> — konversi termurah biasanya dari sini (Modul 9).</li>
+      <li><strong>Realokasi budget Pareto</strong> — beri lebih ke 20% pemenang (Modul 10).</li>
+      <li><strong>Pakai Smart Bidding berbasis konversi</strong> — biarkan AI menekan CPA (setelah tracking benar).</li>
+    </ol>
+
+    <h3>12.3 Berpikir dalam profit, bukan sekadar biaya</h3>
+    <div class="callout tip">
+      <span class="h">Hitung angka kunci bisnis Anda</span>
+      <ul style="margin:6px 0">
+        <li><strong>Breakeven ROAS</strong> = 1 ÷ margin keuntungan. Margin 25% → breakeven ROAS 4× (Rp4 omzet per Rp1 iklan). Target di atas angka ini agar untung.</li>
+        <li><strong>Max CPA</strong> = Nilai pelanggan × margin. Jika satu pelanggan rata-rata memberi profit Rp200.000, CPA Anda harus di bawah itu.</li>
+        <li>Perhitungkan <strong>Customer Lifetime Value</strong> (LTV): jika pelanggan beli berulang, Anda mampu membayar CPA lebih tinggi di akuisisi pertama.</li>
+      </ul>
+    </div>
+
+    <h3>12.4 Jangan korbankan pertumbuhan demi "hemat"</h3>
+    <p>Menghemat berlebihan (budget terlalu kecil, targeting terlalu sempit) bisa membuat algoritma kekurangan data dan kampanye stagnan. Keseimbangan yang benar: <strong>potong pemborosan tanpa ampun, lalu investasikan ulang penghematan itu ke yang terbukti menghasilkan.</strong> ROI naik karena efisiensi DAN skala, bukan hanya pemangkasan.</p>
+
+    <div class="pager">
+      <a data-go="11"><span class="dir">← Sebelumnya</span><br><strong>11. Kesalahan Pemula</strong></a>
+      <a class="nx" data-go="13"><span class="dir">Berikutnya →</span><br><strong>13. Roadmap &amp; Sertifikasi</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>[1] Google Ads Help — "About Ad Rank" (kualitas tinggi → CPC lebih rendah) <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/1722122" target="_blank" rel="noopener">support.google.com/google-ads/answer/1722122</a></li>
+        <li>Google Ads Help — "About Quality Score" <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads/answer/7050591?hl=en" target="_blank" rel="noopener">support.google.com/google-ads/answer/7050591</a></li>
+        <li>WordStream/LocaliQ — benchmark untuk menetapkan target CPA/ROAS realistis <span class="badge secondary">secondary</span> · <a href="https://www.wordstream.com/blog/2026-google-ads-benchmarks" target="_blank" rel="noopener">wordstream.com</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 13 ============ -->
+  <section class="page" id="p13">
+    <div class="kicker">Modul 13 · Naik Kelas</div>
+    <h2 class="title">Roadmap Belajar &amp; Sertifikasi</h2>
+    <p class="lead">Anda sudah memegang seluruh peta. Sekarang rencana eksekusi 30 hari untuk berubah dari teori menjadi keterampilan nyata, plus jalur sertifikasi resmi gratis.</p>
+
+    <h3>13.1 Rencana 30 hari dari nol ke kampanye pertama</h3>
+    <table>
+      <tr><th>Minggu</th><th>Fokus</th><th>Aksi konkret</th></tr>
+      <tr><td><strong>Minggu 1</strong><br>Fondasi</td><td>Modul 1–3</td><td>Buat akun Google Ads. Pahami lelang &amp; Ad Rank. Petakan tujuan bisnis. Tentukan jenis kampanye (mulai Search).</td></tr>
+      <tr><td><strong>Minggu 2</strong><br>Bangun</td><td>Modul 4–6</td><td>Riset keyword + daftar negative. Tulis 2 RSA + semua assets. Pilih bidding (Maximize Clicks/Manual untuk awal). Pasang conversion tracking (Modul 8).</td></tr>
+      <tr><td><strong>Minggu 3</strong><br>Ukur</td><td>Modul 7–9</td><td>Luncurkan dengan budget kecil terkontrol. Pantau metrik harian. Verifikasi konversi tercatat. Bangun daftar remarketing.</td></tr>
+      <tr><td><strong>Minggu 4</strong><br>Optimasi</td><td>Modul 10–12</td><td>Review Search Terms, tambah negative. Pangkas yang boros. Mulai eksperimen. Pertimbangkan beralih ke Smart Bidding.</td></tr>
+    </table>
+
+    <h3>13.2 Sertifikasi resmi Google (gratis)</h3>
+    <p>Setelah menguasai kursus ini, validasi keterampilan Anda lewat <strong>Google Skillshop</strong> — platform pelatihan &amp; sertifikasi resmi Google, gratis:</p>
+    <div class="grid cols-2">
+      <div class="card"><h4>Google Ads Search Certification</h4><p>Sertifikasi fondasi paling relevan untuk pemula. Mulai dari sini.</p></div>
+      <div class="card"><h4>Display, Video, Shopping, Measurement, PMax</h4><p>Sertifikasi lanjutan per spesialisasi — ambil sesuai kebutuhan.</p></div>
+    </div>
+    <p style="margin-top:10px"><a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">→ Buka Google Skillshop</a></p>
+
+    <h3>13.3 Sumber belajar lanjutan yang direkomendasikan</h3>
+    <ul>
+      <li><strong>Google Ads Help Center</strong> — referensi resmi paling akurat &amp; selalu update.</li>
+      <li><strong>Think with Google</strong> — insight, tren, &amp; studi kasus dari Google.</li>
+      <li><strong>WordStream / LocaliQ Blog</strong> — benchmark tahunan &amp; taktik praktis.</li>
+      <li><strong>Search Engine Land &amp; Search Engine Journal</strong> — berita &amp; analisis perubahan platform.</li>
+      <li><strong>Semrush / Ahrefs Academy</strong> — riset keyword &amp; kompetitor.</li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="h">Prinsip terakhir untuk jadi mahir</span>
+      Keahlian Google Ads dibangun dari <strong>iterasi di akun nyata</strong>, bukan hanya membaca. Mulai kecil, ukur segalanya, optimasi mingguan, dan terus uji. Platform berubah cepat — jadikan membaca sumber resmi sebagai kebiasaan. Selamat beriklan! 🚀
+    </div>
+
+    <div class="callout">
+      <span class="h">Metodologi penyusunan kursus ini</span>
+      Materi dirangkai dari riset multi-sumber dengan verifikasi adversarial: 24 sumber di-fetch, 117 klaim diekstrak, dan klaim kunci diverifikasi dengan voting 3 suara terhadap sumber primer. Fakta mekanis inti bersumber dari dokumentasi resmi Google Ads Help (keyakinan tinggi); rekomendasi strategis &amp; benchmark dari publikasi industri (dibaca kritis). Satu klaim populer ("broad = +35% konversi") ditolak verifikasi dan ditandai sebagai mitos di Modul 11.
+    </div>
+
+    <div class="pager">
+      <a data-go="12"><span class="dir">← Sebelumnya</span><br><strong>12. Hemat Budget &amp; ROI</strong></a>
+      <a class="nx" data-go="0"><span class="dir">Kembali ke awal →</span><br><strong>0. Daftar Isi</strong></a>
+    </div>
+
+    <div class="sources">
+      <h4>Sumber Halaman Ini</h4>
+      <ol>
+        <li>Google Skillshop — pelatihan &amp; sertifikasi resmi <span class="badge primary">primary</span> · <a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">skillshop.withgoogle.com</a></li>
+        <li>Google Ads Help Center <span class="badge primary">primary</span> · <a href="https://support.google.com/google-ads" target="_blank" rel="noopener">support.google.com/google-ads</a></li>
+        <li>Think with Google <span class="badge secondary">secondary</span> · <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">thinkwithgoogle.com</a></li>
+        <li>WordStream/LocaliQ Benchmarks <span class="badge secondary">secondary</span> · <a href="https://www.wordstream.com/blog/2026-google-ads-benchmarks" target="_blank" rel="noopener">wordstream.com</a></li>
+      </ol>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  const navLinks = [...document.querySelectorAll('#nav a')];
+  const prog = document.getElementById('prog');
+  function go(n){
+    n = Math.max(0, Math.min(pages.length-1, +n));
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById('p'+n).classList.add('active');
+    navLinks.forEach(a=>a.classList.toggle('active', +a.dataset.go===n));
+    prog.textContent = 'Modul '+n+' dari 13';
+    document.querySelector('.sidebar').classList.remove('open');
+    window.scrollTo({top:0,behavior:'instant'});
+    location.hash = 'modul-'+n;
+  }
+  document.body.addEventListener('click', e=>{
+    const t = e.target.closest('[data-go]');
+    if(t){ e.preventDefault(); go(t.dataset.go); }
+  });
+  // deep-link on load
+  const m = (location.hash.match(/modul-(\d+)/));
+  go(m ? m[1] : 0);
+  // keyboard arrows
+  document.addEventListener('keydown', e=>{
+    const cur = pages.findIndex(p=>p.classList.contains('active'));
+    if(e.key==='ArrowRight') go(cur+1);
+    if(e.key==='ArrowLeft') go(cur-1);
+  });
+</script>
+</body>
+</html>
